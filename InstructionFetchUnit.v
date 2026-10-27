@@ -1,56 +1,38 @@
 `timescale 1ns / 1ps
 
-////////////////////////////////////////////////////////////////////////////////
-// Team Members:
-// Overall percent effort of each team member: 100% for all
-// 
-// ECE369A - Computer Architecture
-// Laboratory 3 (PostLab)
-// Module - InstructionFetchUnit.v
-// Description - Fetches the instruction from the instruction memory based on 
-//               the program counter (PC) value.
-// INPUTS:-
-// Reset: 1-Bit input signal. 
-// Clk: Input clock signal.
-//
-// OUTPUTS:-
-// Instruction: 32-Bit output instruction from the instruction memory. 
-//              Decimal value diplayed 
-// PCResult: 32-Bit output PCResult from the program counter. 
-//              Decimal value diplayed 
-// FUNCTIONALITY:-
-// Please connect up the following implemented modules to create this
-// 'InstructionFetchUnit':-
-//   (a) ProgramCounter.v
-//   (b) PCAdder.v
-//   (c) InstructionMemory.v
-// Connect the modules together in a testbench so that the instruction memory
-// outputs the contents of the next instruction indicated by the memory location
-// in the PC at every clock cycle. Please initialize the instruction memory with
-// some preliminary values for debugging purposes.
-//
-// @@ The 'Reset' input control signal is connected to the program counter (PC) 
-// register which initializes the unit to output the first instruction in 
-// instruction memory.
-// @@ The 'Instruction' output port holds the output value from the instruction
-// memory module.
-// @@ The 'Clk' input signal is connected to the program counter (PC) register 
-// which generates a continuous clock pulse into the module.
-////////////////////////////////////////////////////////////////////////////////
+// NEED: RESET CONDITIONS?
+// registers are generally clocked, even within modules
 
-module InstructionFetchUnit(Instruction, PCResult, Rst, Clk);
-
-// Connects all modules together to output instruction and PCResult, will feed into Top_Design
-
-    // NEEDS TO ACCOUNT FOR BRANCHING
-    input Rst, Clk;
-    output [31:0] Instruction;
-    output [31:0] PCResult;
+module InstructionFetchUnit(
+    input PCSrc, Rst, Clk,
+    input [31:0] JumpAddress,
+    output reg [31:0] Instruction,
+    output reg [31:0] PCAddResult
+    );
     
-    wire [31:0] PCAddResult;
+    // mux connections
+    wire [31:0] PCSrcMux_out;
+    wire [31:0] PCSrcMux_inA;
+    wire [31:0] PCSrcMux_inB;
+    
+    // PC connections
+    wire [31:0] PCResult;
+    
+    // registers to hold data until clk
+    reg [31:0] TempInstruction;
+    reg [31:0] TempPCAddResult;
+    
+    // do inputs and outputs need wire assignments?
+    
+    Mux32Bit2To1_PCSrc u_Mux32Bit2To1_PCSrc (
+        .out(PCSrcMux_out),
+        .inA(PCSrcMux_inA),
+        .inB(PCSrcMux_inB),
+        .sel(PCSrc)
+    );
     
     ProgramCounter u_ProgramCounter (
-        .Address(PCAddResult),
+        .Address(PCSrcMux_out),
         .PCResult(PCResult),
         .Reset(Rst),
         .Clk(Clk)
@@ -58,12 +40,18 @@ module InstructionFetchUnit(Instruction, PCResult, Rst, Clk);
     
     PCAdder u_PCAdder (
         .PCResult(PCResult),
-        .PCAddResult(PCAddResult)
+        .PCAddResult(TempPCAddResult)
     );
     
     InstructionMemory u_InstructionMemory (
         .Address(PCResult),
-        .Instruction(Instruction)
+        .Instruction(TempInstruction)
     );
     
+    always @ (posedge Clk) begin
+        Instruction <= TempInstruction;
+        PCAddResult <= TempPCAddResult;
+    end
+    
 endmodule
+
