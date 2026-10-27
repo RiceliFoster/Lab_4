@@ -1,0 +1,52 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 10/27/2026 01:37:13 AM
+// Design Name: 
+// Module Name: LinkWriteBack
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+//jal function
+// Jal jumps to function's address and saves the return address in register $31 (ra)
+// JumpAddress calculates where to jump, now we need to save the return address
+
+module LinkWriteBack(
+    input Link, // From controller!
+    input [4:0] NormalWriteRegister,
+    input [31:0] NormalWriteData,
+    input [31:0] ReturnAddress,
+    
+    output reg [4:0] FinalWriteRegister,
+    output reg [31:0] FinalWriteData
+    );
+    
+    
+    
+    always @(*) begin
+        if (Link) begin // control signal from controller
+        // Set destination to register 31
+        FinalWriteRegister = 5'd31;
+        // Set data to return  addresss
+        FinalWriteData = ReturnAddress;
+        end
+        
+        else begin
+            // normal destination and data
+            FinalWriteRegister = NormalWriteRegister;
+            FinalWriteData = NormalWriteData;
+        end
+    end
+endmodule
