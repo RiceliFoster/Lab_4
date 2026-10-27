@@ -286,8 +286,8 @@ always @(*) begin
             PCSelect = 2'b01;
        end
            
-        6'h03: begin // jal [ALSO NEEDS WRITEBACK TO REGISTER 31]
-            WB = 2'b00;
+        6'h03: begin // jal 
+            WB = 2'b10;
             M = 3'b000;
             EX = 2'b00;
             PCSelect = 2'b01;
