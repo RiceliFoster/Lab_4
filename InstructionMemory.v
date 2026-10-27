@@ -52,7 +52,7 @@
     
 // Always sets instruction to memory of address [8:2] (array index, see below comment)
     always @(*) begin
-        Instruction <= memory[Address[8:2]];    //[8:2] uses multiples of 4 for byte address, maximum value 128 so no overflow
+        Instruction = memory[Address[8:2]];    //[8:2] uses multiples of 4 for byte address, maximum value 128 so no overflow
     end
     
 endmodule
