@@ -21,15 +21,11 @@
 
 module PCAdder(PCResult, PCAddResult);
 
-// Defines variables
     input [31:0] PCResult;
 
     output wire [31:0] PCAddResult;
     
-    assign PCAddResult = PCResult + 32'd4; // Sets PCAddResult to PCResult + 4 for use in PCCounter
+    assign PCAddResult = PCResult + 32'd4; //or PCAddResult <= PCResult + 32'd4;
 
 endmodule
-
-
-
 

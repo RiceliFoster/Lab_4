@@ -24,7 +24,7 @@
 // location, 0x00000000H).
 ////////////////////////////////////////////////////////////////////////////////
 
-module ProgramCounter(Address, PCResult, Reset, Clk);   // Address is PCAddResult from PCAdder (wire)
+module ProgramCounter(Address, PCResult, Reset, Clk);   //Address is PCAddResult
 
 	input [31:0] Address;
 	input Reset, Clk;
@@ -33,16 +33,14 @@ module ProgramCounter(Address, PCResult, Reset, Clk);   // Address is PCAddResul
 	
 	
 
-    always @ (posedge Clk) begin // Resets counters to 0 whenever reset button on FPGA board is selected
+    always @ (*) begin
         if (Reset == 1'b1) begin
             PCResult <= 32'b0;
         end
         else begin
-            PCResult <= Address; // If reset is not selected, output current address to FPGA at positive edge of clock cycle
+            PCResult <= Address;
         end
     end     
 
 endmodule
-
-
 
