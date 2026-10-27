@@ -41,6 +41,8 @@
 module InstructionFetchUnit(Instruction, PCResult, Rst, Clk);
 
 // Connects all modules together to output instruction and PCResult, will feed into Top_Design
+
+    // NEEDS TO ACCOUNT FOR BRANCHING
     input Rst, Clk;
     output [31:0] Instruction;
     output [31:0] PCResult;
